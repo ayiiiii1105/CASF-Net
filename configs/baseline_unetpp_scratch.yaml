@@ -1,0 +1,6 @@
+model: U-Net++ (Scratch)
+encoder_weights: null
+modules:
+  use_crca: false
+  use_lrac: false
+  use_dsrf: false

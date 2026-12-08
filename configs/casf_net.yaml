@@ -1,0 +1,6 @@
+model: CASF-Net
+encoder_weights: imagenet
+modules:
+  use_crca: true
+  use_lrac: true
+  use_dsrf: true

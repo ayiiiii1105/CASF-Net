@@ -1,0 +1,6 @@
+model: U-Net++ (Pretrained)
+encoder_weights: imagenet
+modules:
+  use_crca: false
+  use_lrac: false
+  use_dsrf: false

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "casf-sct"
+version = "1.0.0"
+description = "CASF-Net: Contrast-invariant & Axial-Slab Fusion Network for multicenter head-and-neck MRI-to-sCT synthesis"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "nibabel>=5.2",
+  "scikit-image>=0.22",
+  "pyyaml>=6.0",
+  "segmentation-models-pytorch==0.5.0",
+  "dynamic-network-architectures==0.4.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

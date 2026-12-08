@@ -1,0 +1,20 @@
+framework: CASF-Net
+seed: 42
+max_epochs: 200
+validation_interval: 5
+learning_rate: 0.0002
+weight_decay: 0.0001
+gradient_clip: 12.0
+spacing_xyz_mm: [1, 1, 3]
+cohorts: ['Training (n=160)', 'Validation (n=28)', 'Internal Test (n=42)', 'External Test (n=53)']
+centers: [Center A, Center C, Center J, 'Dongguan (n=36)', 'Zhongshan (n=17)']
+selection: Minimum validation patient-mean windowed MAE; retain earlier epoch on ties.
+evaluation:
+  forward_precision: CUDA FP16 autocast; deterministic FP32 on CPU (not cross-device bit equivalence).
+  fusion_precision: FP32 Gaussian-weighted full MRI grid
+  stored_prediction: FP32 HU in XYZ axis order
+  adjacent_slab_weights: [0.20, 0.60, 0.20]
+  window_hu: [-1024, 3071]
+  data_range_hu: 4095
+  ssim: Clip both reference and prediction before axial Gaussian SSIM; 11 by 11 windows fully inside reference support, centered in ROI.
+  tissue_mae: Unclipped HU; air below -200, bone at least 300, other tissue otherwise (reference-defined).

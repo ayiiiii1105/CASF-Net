@@ -1,0 +1,6 @@
+model: w/o DSRF
+encoder_weights: imagenet
+modules:
+  use_crca: true
+  use_lrac: true
+  use_dsrf: false
